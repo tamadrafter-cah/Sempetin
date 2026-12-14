@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FitSibuk – Latihan Singkat & Program Perut Rata</title>
+<meta name="claude:search" content="Aplikasi kebugaran berbahasa Indonesia untuk orang sibuk: latihan 5 sampai 12 menit dengan timer, program 8 minggu untuk mengecilkan perut buncit, jadwal harian untuk pekerja jam 08.00 sampai 23.30, dan pencatat progres lingkar perut. Mirip aplikasi home workout dan HIIT. Tampilan gelap dan terang.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1613">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#EEF2EE;--card:#fff;--ink:#14211C;--mut:#5B6B63;--ac:#2B4BFF;--on:#fff;--hl:#C8F169;--line:#D9E1DB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1613;--card:#18231E;--ink:#E8EFE9;--mut:#93A59B;--ac:#C8F169;--on:#0F1613;--hl:#2B4BFF;--line:#27362F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1613;--card:#18231E;--ink:#E8EFE9;--mut:#93A59B;--ac:#C8F169;--on:#0F1613;--hl:#2B4BFF;--line:#27362F;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+h1{font-size:30px;font-weight:800}h2{font-size:22px;font-weight:800;margin:22px 0 10px}h3{font-size:17px;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.hero{background:var(--ac);color:var(--on);border:0;border-radius:24px;padding:22px}
+.hero .mut{color:inherit;opacity:.8}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 17px "Bricolage Grotesque",system-ui,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:10px}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.hero .btn{background:var(--on);color:var(--ac)}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:14px 2px;font:600 13px system-ui,sans-serif;cursor:pointer}
+nav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dots i{width:20px;height:20px;border-radius:6px;background:var(--line)}.dots i.on{background:var(--ac)}.dots i.td{outline:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{border-left:4px solid var(--ac);padding:2px 0 2px 12px;margin:14px 0}
+.stat{font:800 34px "Bricolage Grotesque",system-ui,sans-serif}
+#pl{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+#pl.on{display:flex}#pl{overflow:auto;justify-content:safe center}.fg{flex:none}.ex{display:flex;gap:12px;align-items:center;margin:12px 0;list-style:none}
+.ring{position:relative;width:240px;height:240px;margin:18px 0}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 72px "Bricolage Grotesque",system-ui,sans-serif}
+.pb{display:flex;gap:10px;width:100%;max-width:420px}.pb .btn{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<nav id="nv"></nav>
+<div id="pl" role="dialog" aria-label="Sesi latihan"></div>
+<script>
+var E={
+jj:["Jumping jack","Lompat sambil buka-tutup kaki dan tangan. Ringan di lutut: langkahkan kaki bergantian jika perlu."],
+hk:["Angkat lutut tinggi","Lari di tempat, lutut naik setinggi pinggang, perut dikencangkan."],
+squat:["Squat","Kaki selebar bahu, turun seperti duduk di kursi, punggung lurus, dorong lewat tumit."],
+mc:["Mountain climber","Posisi plank tinggi, tarik lutut bergantian ke dada dengan cepat."],
+pu:["Push-up (boleh lutut)","Badan lurus dari kepala ke lutut atau kaki, turun sampai dada hampir menyentuh lantai."],
+lunge:["Lunge bergantian","Melangkah ke depan, turunkan lutut belakang, kembali, ganti kaki."],
+gb:["Glute bridge","Telentang, lutut ditekuk, angkat pinggul sambil kencangkan bokong dan perut."],
+crunch:["Crunch","Telentang, tangan di samping telinga, angkat bahu dengan tenaga perut, jangan tarik leher."],
+rc:["Reverse crunch","Telentang, tekuk lutut, angkat pinggul sedikit dari lantai dengan perut bawah."],
+bic:["Bicycle crunch","Siku menyentuh lutut berlawanan sambil kaki mengayuh perlahan."],
+db:["Dead bug","Telentang, lengan lurus ke atas. Turunkan tangan dan kaki berlawanan, punggung bawah tetap menempel lantai."],
+plank:["Plank","Bertumpu pada siku dan ujung kaki, badan lurus, perut dan bokong kencang, napas teratur."],
+sp:["Plank samping","Miring bertumpu satu siku, pinggul terangkat. Ganti sisi di tengah waktu."],
+catcow:["Cat-cow","Merangkak, lengkungkan punggung ke atas lalu ke bawah mengikuti napas."],
+child:["Child pose","Duduk di atas tumit, tangan memanjang ke depan, tarik napas dalam."],
+twist:["Putar badan telentang","Telentang, kedua lutut ditekuk, jatuhkan perlahan ke kanan lalu ke kiri."],
+ham:["Peregangan paha belakang","Duduk, satu kaki lurus, condongkan badan ke depan dengan punggung tetap lurus."]};
+var S={
+lemak:{n:"Bakar Lemak",ex:["jj","squat","mc","hk","pu"],d:"Kardio ringan sampai sedang untuk menaikkan pembakaran kalori."},
+perut:{n:"Inti Perut",ex:["crunch","rc","bic","db","plank","sp"],d:"Menguatkan otot perut agar postur tegak dan perut tampak lebih rata."},
+full:{n:"Full Body",ex:["squat","pu","gb","lunge","plank","jj"],d:"Otot besar bekerja, kalori terbakar paling banyak."},
+regang:{n:"Peregangan Malam",ex:["catcow","child","twist","ham"],d:"Hari ringan. Tambah jalan santai 20 menit jika sempat. Cocok dilakukan setelah pulang kerja.",st:1}};
+var PL=["lemak","perut","full","lemak","perut","full","regang"];/* Senin-Minggu */
+var DN=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var PH=[["Adaptasi",30,20,2],["Bangun kebiasaan",35,20,2],["Tingkatkan",40,15,3],["Tantangan",45,15,3]];
+
+var PS={
+jj:["60,13 60,23 60,43 52,42 68,42 58,57 57,70 62,57 63,70","60,13 60,23 60,43 42,8 78,8 48,57 40,70 72,57 80,70"],
+hk:["60,13 60,23 60,43 52,34 68,34 68,42 62,54 60,57 60,70","60,13 60,23 60,43 68,34 52,34 60,57 60,70 68,42 62,54"],
+squat:["60,13 60,23 60,43 52,40 68,40 55,57 54,70 65,57 66,70","50,26 52,36 42,52 72,34 72,36 62,54 54,70 64,55 56,70"],
+mc:["28,26 36,34 70,46 36,68 38,68 87,57 104,68 58,56 66,66","28,26 36,34 70,46 36,68 38,68 58,56 66,66 87,57 104,68"],
+pu:["28,28 36,34 70,46 36,68 38,68 87,57 104,68 87,57 104,68","28,48 36,54 70,58 36,68 38,68 87,63 104,68 87,63 104,68"],
+lunge:["60,13 60,23 60,43 52,40 68,40 55,57 54,70 65,57 66,70","56,20 56,30 56,50 50,44 62,44 72,52 72,70 44,64 34,70"],
+gb:["14,66 26,66 52,66 38,68 40,68 72,50 84,70 74,52 86,70","14,66 26,66 52,50 38,68 40,68 72,50 84,70 74,52 86,70"],
+crunch:["30,66 40,66 66,66 34,60 34,62 86,50 96,68 88,52 98,69","38,46 44,54 66,66 40,48 40,50 86,50 96,68 88,52 98,69"],
+rc:["22,66 34,66 66,66 44,68 46,68 84,50 96,68 86,52 98,69","22,66 34,66 60,58 44,68 46,68 68,40 86,44 70,42 88,46"],
+bic:["36,48 42,54 68,66 58,50 38,44 66,46 84,52 90,60 108,64","36,48 42,54 68,66 38,44 58,50 90,60 108,64 66,46 84,52"],
+db:["20,66 32,66 62,66 12,62 32,46 62,48 78,48 84,60 104,66","20,66 32,66 62,66 34,46 12,62 84,60 104,66 62,48 78,48"],
+plank:["28,46 36,48 70,56 36,66 38,66 87,62 104,68 87,62 104,68","28,44 36,46 70,52 36,66 38,66 87,60 104,68 87,60 104,68"],
+sp:["34,34 40,42 70,56 40,68 46,20 87,62 104,68 87,62 104,68","34,32 40,40 70,46 40,68 46,18 87,57 104,68 87,57 104,68"],
+catcow:["26,56 34,44 74,48 34,68 36,68 74,68 92,68 76,68 94,68","24,36 34,50 74,44 34,68 36,68 74,68 92,68 76,68 94,68"],
+child:["56,28 56,38 64,58 66,50 68,50 84,68 66,70 86,68 68,70","30,62 40,60 64,58 12,68 14,68 84,68 66,70 86,68 68,70"],
+twist:["20,66 32,66 62,66 20,60 44,60 78,52 92,66 80,54 94,66","20,66 32,66 62,66 20,60 44,60 78,40 92,56 80,42 94,56"],
+ham:["50,34 50,44 50,66 66,58 68,58 75,67 100,68 64,52 62,68","86,54 76,52 50,66 96,64 98,64 75,67 100,68 64,52 62,68"]};
+var FAST=["jj","hk","mc"],HOLD=["plank","sp","child","ham"];
+function tempo(k){return FAST.indexOf(k)>-1?"Cepat dan ringan, sekitar 1 gerakan per detik":HOLD.indexOf(k)>-1?"Tahan posisi, napas teratur":"Pelan dan terkontrol, sekitar 1 gerakan per 2 detik"}
+function fig(k,w){w=w||120;var A=PS[k][0].split(" "),B=PS[k][1].split(" "),d=FAST.indexOf(k)>-1?1:HOLD.indexOf(k)>-1?3:1.8,
+T=' dur="'+d+'s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"',
+L=[[0,1],[1,2],[1,3],[1,4],[2,5,6],[2,7,8]],
+g=function(a,l){return l.map(function(i){return a[i]}).join(" ")},
+s='<svg class="fg" viewBox="0 0 120 80" style="width:'+w+'px;height:'+Math.round(w*2/3)+'px" aria-hidden="true"><line x1="4" y1="72" x2="116" y2="72" stroke="var(--line)" stroke-width="2"/>';
+L.forEach(function(l,n){var p=g(A,l),q=g(B,l);s+='<polyline fill="none" stroke="'+(n==3||n==5?"var(--mut)":"var(--ink)")+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+p+'"><animate attributeName="points"'+T+' values="'+p+";"+q+";"+p+'"/></polyline>'});
+var h=A[0].split(","),h2=B[0].split(",");
+return s+'<circle r="6" fill="var(--ac)" cx="'+h[0]+'" cy="'+h[1]+'"><animate attributeName="cx"'+T+' values="'+h[0]+";"+h2[0]+";"+h[0]+'"/><animate attributeName="cy"'+T+' values="'+h[1]+";"+h2[1]+";"+h[1]+'"/></circle></svg>'}
+var st={start:null,done:{},log:[]},tab="h",tm=null;
+try{var raw=localStorage.getItem("fitsibuk");if(raw)st=JSON.parse(raw)}catch(e){}
+function save(){try{localStorage.setItem("fitsibuk",JSON.stringify(st))}catch(e){}}
+function ds(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function wk(){if(!st.start)return 1;var a=new Date(st.start+"T00:00"),b=new Date(ds()+"T00:00");return Math.min(8,Math.floor((b-a)/864e5/7)+1)}
+function sid(d){return PL[(d.getDay()+6)%7]}
+function steps(id,w,quick){var s=S[id],p=PH[Math.floor((w-1)/2)],ex=s.ex.slice(0,quick?3:undefined),rounds=quick?1:s.st?1:p[3],wk_=s.st?40:p[1],rs=s.st?5:p[2],o=[];
+for(var r=0;r<rounds;r++)ex.forEach(function(k,i){o.push({k:k,t:wk_,r:0,rd:r+1,rn:rounds});o.push({k:null,t:rs,r:1,nx:null})});
+o.pop();o.forEach(function(x,i){if(x.r){var n=o[i+1];x.nx=n.k}});return o}
+function mins(a){var t=0;a.forEach(function(x){t+=x.t});return Math.round(t/60)}
+function streak(){var n=0,d=new Date();if(!st.done[ds(d)])d.setDate(d.getDate()-1);while(st.done[ds(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function nav(){var T=[["h","Hari ini"],["p","Program"],["j","Jadwal"],["m","Makan"],["g","Progres"]];
+document.getElementById("nv").innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'"'+(tab==t[0]?' aria-current="true"':"")+">"+t[1]+"</button>"}).join("");
+document.querySelectorAll("#nv button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;render()}})}
+function start(){st.start=ds();save();render()}
+function render(){nav();var v=document.getElementById("v"),h="",w=wk(),now=new Date();
+if(tab=="h"){
+ if(!st.start){h='<h1>FitSibuk</h1><p class="mut">Latihan 5 sampai 12 menit untuk orang yang bekerja dari pagi sampai malam. Tanpa alat, tanpa pindah tempat.</p><div class="card hero"><h2 style="margin-top:0">Program Perut Rata 8 Minggu</h2><p>Enam hari latihan singkat dan satu hari peregangan. Intensitas naik setiap dua minggu.</p><button class="btn" id="go">Mulai program hari ini</button></div><div class="card"><h3>Jujur soal perut buncit</h3><p class="mut" style="margin-bottom:0">Lemak perut tidak bisa dibakar hanya dengan sit-up. Yang berhasil: latihan rutin seluruh tubuh, makan sedikit lebih terkontrol, dan tidur cukup. Aplikasi ini mengatur ketiganya dengan waktu minimal.</p></div>'}
+ else{var id=sid(now),s=S[id],a=steps(id,w),q=steps(id,w,1),dn=!!st.done[ds()];
+ h='<p class="mut">'+DN[now.getDay()]+", minggu ke-"+w+" dari 8 · "+PH[Math.floor((w-1)/2)][0]+'</p><h1>'+s.n+'</h1><div class="card hero"><div class="row"><span class="stat">'+mins(a)+' menit</span><span>'+s.ex.length+" gerakan</span></div><p>"+s.d+"</p>"+(dn?"<p><b>Selesai hari ini. Bagus.</b></p>":"")+'<button class="btn" id="s1">'+(dn?"Ulangi latihan":"Mulai latihan")+'</button><button class="btn alt" id="s2">Versi super singkat ('+mins(q)+' menit)</button></div><div class="card"><h3>Gerakan hari ini</h3><p class="mut">Tiap gerakan: '+a[0].t+' detik kerja, lalu istirahat '+a[1].t+' detik. Diulang '+a[0].rn+' putaran.</p><ul style="padding:0;margin:0">'+s.ex.map(function(k){return'<li class="ex">'+fig(k)+'<div><b>'+E[k][0]+' · '+a[0].t+' detik</b><br><span class=mut>'+E[k][1]+'</span><br><span class=mut><i>'+tempo(k)+'</i></span></div></li>'}).join("")+'</ul></div><div class="card"><div class="row"><h3>Beruntun</h3><span class="stat">'+streak()+' hari</span></div></div>'}}
+if(tab=="p"){
+ h='<h1>Program Perut Rata</h1><p class="mut">8 minggu. Setiap sesi 5 sampai 12 menit.</p><h2>Pola mingguan</h2><div class="card"><table>'+PL.map(function(x,i){return"<tr><td>"+DN[(i+1)%7]+"</td><td><b>"+S[x].n+"</b></td></tr>"}).join("")+'</table></div><h2>Tahapan</h2><div class="card"><table><tr><th>Minggu</th><th>Tahap</th><th>Kerja/istirahat</th><th>Putaran</th></tr>'+PH.map(function(p,i){return"<tr><td>"+(i*2+1)+"-"+(i*2+2)+"</td><td>"+p[0]+"</td><td>"+p[1]+" / "+p[2]+" dtk</td><td>"+p[3]+"x</td></tr>"}).join("")+'</table></div><h2>Kebiasaan yang mengecilkan perut</h2><div class="card"><ul><li>Ganti minuman manis dengan air putih atau kopi/teh tanpa gula.</li><li>Setiap makan, taruh protein dulu: telur, ikan, tempe, ayam.</li><li>Makan malam ringan, hindari gorengan dan mi instan saat lembur.</li><li>Tidur 7 jam. Kurang tidur menaikkan nafsu makan dan lemak perut.</li><li>Jalan kaki 10 menit setelah makan siang.</li><li>Tarik perut ke dalam saat duduk dan berdiri: postur tegak membuat perut tampak lebih rata.</li></ul><p class="mut">Hasil nyata biasanya terlihat setelah 6 sampai 8 minggu. Ukur lingkar perut tiap minggu di tab Progres, bukan hanya berat badan. Jika punya kondisi kesehatan atau cedera, konsultasikan dulu ke dokter.</p></div>'}
+if(tab=="j"){
+ h='<h1>Jadwal untuk jam kerja 08.00 sampai 23.30</h1><p class="mut">Waktu luang kamu hanya di pinggir hari. Pakai tiga jendela ini, tidak perlu semuanya.</p><div class="slot"><h3>Pagi, 07.00 (10 menit)</h3><p class="mut">Sesi utama. Paling mudah konsisten karena belum ada gangguan kerja. Bangun 15 menit lebih awal, minum segelas air, langsung mulai.</p></div><div class="slot"><h3>Selama kerja, tiap 2 jam (2 menit)</h3><p class="mut">Berdiri, 15 squat, 10 push-up dinding, tarik napas dalam. Atau pilih Versi super singkat saat jam istirahat.</p></div><div class="slot"><h3>Makan siang (10 menit)</h3><p class="mut">Jalan kaki setelah makan. Ini kardio termudah yang membantu gula darah dan lemak perut.</p></div><div class="slot"><h3>Malam, setelah 23.30 (5 menit)</h3><p class="mut">Hanya peregangan, bukan latihan berat, supaya mudah tidur. Target tidur paling lambat 00.30.</p></div><div class="card"><h3>Kalau hari sedang kacau</h3><p class="mut" style="margin-bottom:0">Pilih Versi super singkat (3 menit). Tiga menit tetap dihitung dan menjaga rangkaian harianmu.</p></div>'}
+if(tab=="m"){
+ h='<h1>Makan tanpa masak</h1><p class="mut">Kamu tidak perlu berhenti makan nasi padang dan ayam goreng. Cukup ubah cara memesannya.</p><h2>Nasi padang</h2><div class="card"><ul><li><b>Nasi setengah porsi.</b> Minta nasi sedikit atau bagi dua dengan bungkus kedua untuk nanti.</li><li><b>Pilih lauk bakar atau rebus:</b> ayam bakar atau pop, ikan bakar, telur dadar atau telur rebus balado, tempe, tahu.</li><li><b>Wajib tambah sayur:</b> daun singkong, kol rebus, terong, kacang panjang. Minta porsi sayur dua kali.</li><li><b>Kurangi kuah santan dan minyak:</b> minta kuah gulai dipisah, jangan disiram ke nasi. Rendang dan gulai cukup 1 potong.</li><li><b>Jangan ambil</b> lebih dari satu lauk bersantan atau gorengan dalam sekali makan.</li></ul></div><h2>Fried chicken</h2><div class="card"><ul><li><b>Buang kulit dan tepung tebal.</b> Di situlah sebagian besar minyaknya.</li><li><b>Pilih dada atau paha tanpa kulit</b> daripada sayap atau potongan berlapis tepung tebal.</li><li><b>Ganti kentang goreng dan soda</b> dengan salad, jagung rebus, atau air putih.</li><li>Nasi satu porsi kecil saja, atau pilih paket tanpa nasi lalu tambah sayur.</li><li>Pakai sambal atau saus secukupnya, bukan banyak-banyak.</li></ul></div><h2>Cari sayur yang mudah</h2><div class="card"><ul><li><b>Pecel, gado-gado, ketoprak, karedok:</b> minta bumbu kacang dipisah dan sedikit.</li><li><b>Warteg:</b> tumis kangkung, sayur bening, oseng buncis, orek tempe, telur rebus.</li><li><b>Soto atau sop ayam bening,</b> tanpa tambahan gorengan.</li><li><b>Minimarket:</b> salad kemasan, telur rebus, edamame, yoghurt tanpa gula, pisang, apel, susu tanpa gula.</li><li><b>Aplikasi pesan antar:</b> cari kata kunci pecel, gado-gado, atau sayur.</li></ul></div><h2>Aturan piring sederhana</h2><div class="card"><p>Sebelum makan, lihat piringmu: <b>kira-kira setengah sayur dan protein, nasi tidak lebih dari satu kepalan tangan.</b> Makan protein dan sayur dulu, nasi belakangan.</p><p class="mut" style="margin-bottom:0">Karena kamu bekerja sampai 23.30, makan malam lebih awal (sekitar 19.00 sampai 20.00) dan siapkan camilan protein untuk malam: telur rebus, tempe, kacang tanpa garam, atau yoghurt. Hindari mi instan dan gorengan menjelang tengah malam.</p></div><div class="card"><h3>Target realistis</h3><p class="mut" style="margin-bottom:0">Tidak perlu sempurna. Kalau sebagian besar makananmu mengikuti aturan ini, hasilnya sudah terasa. Satu kali makan yang kurang ideal tidak merusak progres.</p></div>';}
+if(tab=="g"){
+ var days="";for(var i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days+='<i class="'+(st.done[ds(d)]?"on":"")+(i==0?" td":"")+'" title="'+ds(d)+'"></i>'}
+ var tot=Object.keys(st.done).length,L=st.log,last=L[L.length-1],first=L[0];
+ h='<h1>Progres</h1><div class="g2"><div class="card"><span class="stat">'+tot+'</span><br><span class="mut">sesi selesai</span></div><div class="card"><span class="stat">'+streak()+'</span><br><span class="mut">hari beruntun</span></div></div><div class="card"><h3>14 hari terakhir</h3><div class="dots">'+days+'</div></div><h2>Catat ukuran</h2><div class="card"><div class="g2"><label class="mut">Lingkar perut (cm)<input id="wa" inputmode="decimal"></label><label class="mut">Berat (kg)<input id="wb" inputmode="decimal"></label></div><button class="btn" id="sv">Simpan hari ini</button><p class="mut">Ukur di sekitar pusar, saat bangun tidur, tanpa menahan napas.</p></div>';
+ if(L.length){h+='<div class="card"><h3>Riwayat</h3>'+(L.length>1&&first.w&&last.w?'<p><b>Lingkar perut: '+(last.w-first.w>0?"+":"")+(last.w-first.w).toFixed(1)+' cm</b> sejak awal</p>':"")+'<table>'+L.slice(-8).reverse().map(function(x){return"<tr><td>"+x.d+"</td><td>"+(x.w?x.w+" cm":"-")+"</td><td>"+(x.b?x.b+" kg":"-")+"</td></tr>"}).join("")+'</table></div>'}
+ h+='<button class="btn alt" id="rs">Reset semua data</button>'}
+v.innerHTML=h;scrollTo(0,0);
+var g=function(i,f){var e=document.getElementById(i);if(e)e.onclick=f};
+g("go",start);g("s1",function(){play(sid(now),w,0)});g("s2",function(){play(sid(now),w,1)});
+g("sv",function(){var a=parseFloat(document.getElementById("wa").value),b=parseFloat(document.getElementById("wb").value);if(!a&&!b)return;st.log.push({d:ds(),w:a||0,b:b||0});save();render()});
+g("rs",function(){if(this.dataset.c){st={start:null,done:{},log:[]};save();tab="h";render()}else{this.dataset.c=1;this.textContent="Ketuk lagi untuk menghapus semua data"}})}
+/* player */
+var ac=null;function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}try{navigator.vibrate&&navigator.vibrate(d*500)}catch(e){}}
+function play(id,w,quick){var a=[{k:null,t:5,r:1,nx:steps(id,w,quick)[0].k,ready:1}].concat(steps(id,w,quick)),i=0,left=a[0].t,paused=false,pl=document.getElementById("pl");pl.className="on";
+function stop(){clearInterval(tm);pl.className="";render()}
+function draw(){var x=a[i],C=2*Math.PI*108,tot=a.filter(function(y){return y.k}).length,wn=function(j){return a.slice(0,j+1).filter(function(y){return y.k}).length};
+pl.innerHTML=(x.r?'<p class="mut">'+(x.ready?"Bersiap":"Istirahat")+'</p><h2 style="margin:4px 0">Berikutnya: '+(x.nx?E[x.nx][0]:"")+"</h2>"+(x.nx?fig(x.nx,170):""):'<p class="mut">Gerakan '+wn(i)+" dari "+tot+" · putaran "+x.rd+" dari "+x.rn+'</p><h2 style="margin:4px 0">'+E[x.k][0]+'</h2>'+fig(x.k,200)+'<p style="max-width:380px;margin:6px 0">'+E[x.k][1]+'</p><p class="mut" style="margin:0">'+tempo(x.k)+" · "+x.t+" detik</p>")+'<div class="ring"><svg width="240" height="240"><circle cx="120" cy="120" r="108" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="c" cx="120" cy="120" r="108" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-left/x.t)+'"/></svg><b id="n">'+left+'</b></div><div class="pb"><button class="btn alt" id="pp">'+(paused?"Lanjut":"Jeda")+'</button><button class="btn alt" id="sk">Lewati</button><button class="btn" id="ex">Keluar</button></div>';
+document.getElementById("pp").onclick=function(){paused=!paused;draw()};document.getElementById("sk").onclick=function(){next()};document.getElementById("ex").onclick=stop}
+function next(){i++;if(i>=a.length){clearInterval(tm);st.done[ds()]=id;save();beep(880,.6);pl.innerHTML='<h1>Selesai</h1><p>Sesi '+S[id].n+' tercatat. Minum air, lalu lanjut bekerja.</p><div class="pb"><button class="btn" id="ok">Kembali</button></div>';document.getElementById("ok").onclick=stop;return}
+left=a[i].t;beep(a[i].r?440:880,.25);draw()}
+draw();beep(660,.2);
+tm=setInterval(function(){if(paused)return;left--;if(left<=3&&left>0)beep(520,.1);if(left<=0){next();return}var n=document.getElementById("n"),c=document.getElementById("c");if(n)n.textContent=left;if(c)c.setAttribute("stroke-dashoffset",2*Math.PI*108*(1-left/a[i].t))},1000)}
+render();
+</script>
+</body>
+</html>
